@@ -13,8 +13,8 @@
 	./home-modules/gtk.nix
 	./home-modules/qt.nix
   ];
-  home.username = "zenith";
-  home.homeDirectory = "/home/zenith";
+  home.username = "muthhvln";
+  home.homeDirectory = "/home/muthhvln";
   home.stateVersion = "26.05";
 
   programs.direnv = {
@@ -32,5 +32,7 @@
     plezy
     vscodium
     fuzzel
+    telegram-desktop
+    pkgs.celluloid
   ];
 }

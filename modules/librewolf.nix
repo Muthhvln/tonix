@@ -4,7 +4,7 @@
   programs.librewolf = {
     enable = true;
 
-    profiles.zenith = {
+    profiles.muthhvln = {
       id = 0;
       isDefault = true;
 

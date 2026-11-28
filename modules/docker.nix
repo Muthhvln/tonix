@@ -6,5 +6,5 @@ virtualisation.docker = {
 };
 
 # Optional: Add your user to the "docker" group to run docker without sudo
-users.users.zenith.extraGroups = [ "docker" ];
+users.users.muthhvln.extraGroups = [ "docker" ];
 }

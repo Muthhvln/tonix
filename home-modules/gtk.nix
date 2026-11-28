@@ -15,12 +15,6 @@
       name = "Papirus-Dark";
     };
 
-    cursorTheme = {
-      package = pkgs.adwaita-icon-theme;
-      name = "Adwaita";
-      size = 24;
-    };
-
     gtk3.extraConfig = {
       gtk-application-prefer-dark-theme = true;
     };
@@ -33,14 +27,14 @@
   home.pointerCursor = {
     enable = true;
 
-    package = pkgs.adwaita-icon-theme;
-    name = "Adwaita";
+    package = pkgs.kdePackages.oxygen;
+    name = "Oxygen_White";
     size = 24;
 
     gtk.enable = true;
 
-#    x11.enable = true;
- #   x11.defaultCursor = "Adwaita";
+    x11.enable = true;
+    x11.defaultCursor = "Oxygen_White";
   };
 }
 
