@@ -16,6 +16,8 @@
   home.username = "muthhvln";
   home.homeDirectory = "/home/muthhvln";
   home.stateVersion = "26.05";
+  
+  home.enableNixpkgsReleaseCheck = false;
 
   programs.direnv = {
     enable = true;
@@ -35,4 +37,9 @@
     telegram-desktop
     pkgs.celluloid
   ];
+
+  # Fuzzel configuration
+  home.file.".config/fuzzel/fuzzel.ini".source =
+    ./home-modules/fuzzel.ini;
+
 }

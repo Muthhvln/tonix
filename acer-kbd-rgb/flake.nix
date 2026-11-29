@@ -7,7 +7,7 @@
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs { inherit system; }));
     in {
       packages = forAllSystems (pkgs: {
-        acer-kbd-rgb-kmod = pkgs.callPackage ./nix/kernel-module.nix { kernel = pkgs.linuxPackages.kernel; };
+        acer-kbd-rgb-kmod = pkgs.linuxPackages.callPackage ./nix/kernel-module.nix { };
         acer-kbd-rgb = pkgs.stdenv.mkDerivation {
           pname = "acer-kbd-rgb"; version = "0.2.1"; src = ./cli;
           installPhase = ''install -Dm755 acer-kbd-rgb $out/bin/acer-kbd-rgb'';
@@ -46,7 +46,7 @@
       nixosModules.default = { config, lib, pkgs, ... }:
         let
           cfg = config.hardware.acer-kbd-rgb;
-          kmod = pkgs.callPackage ./nix/kernel-module.nix { kernel = config.boot.kernelPackages.kernel; };
+          kmod = config.boot.kernelPackages.callPackage ./nix/kernel-module.nix { };
         in {
           options.hardware.acer-kbd-rgb.enable = lib.mkEnableOption "Acer CLV0001 RGB keyboard control";
           config = lib.mkIf cfg.enable {

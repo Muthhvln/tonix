@@ -1,4 +1,5 @@
-{ lib, stdenv, kernel }:
+
+{ lib, stdenv, kernel, kernelModuleMakeFlags }:
 
 stdenv.mkDerivation {
   pname = "acer-kbd-rgb-kmod";
@@ -8,14 +9,19 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
-  makeFlags = [ "KERNELRELEASE=${kernel.modDirVersion}" ];
-  buildPhase = ''
-    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$PWD modules
-  '';
+  makeFlags = kernelModuleMakeFlags ++ [
+    "KERNELRELEASE=${kernel.modDirVersion}"
+    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+  ];
 
-  installPhase = ''
-    install -D acer_kbd_rgb.ko       $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/platform/x86/acer_kbd_rgb.ko
-  '';
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(PWD)"
+  ];
 
   meta = {
     description = "Acer CLV0001 RGB keyboard kernel module";
@@ -23,3 +29,4 @@ stdenv.mkDerivation {
     platforms = lib.platforms.linux;
   };
 }
+
