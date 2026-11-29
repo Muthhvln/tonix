@@ -1,4 +1,4 @@
-{
+#{
   description = "Acer AL15G-52 RGB keyboard control for NixOS/Linux";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   outputs = { self, nixpkgs, ... }:
