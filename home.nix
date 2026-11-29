@@ -12,6 +12,7 @@
 	./home-modules/waypaper.nix
 	./home-modules/gtk.nix
 	./home-modules/qt.nix
+	./home-modules/waybar.nix
   ];
   home.username = "muthhvln";
   home.homeDirectory = "/home/muthhvln";
@@ -36,6 +37,9 @@
     fuzzel
     telegram-desktop
     pkgs.celluloid
+    wdisplays
+    wl-mirror
+    jp
   ];
 
   # Fuzzel configuration
