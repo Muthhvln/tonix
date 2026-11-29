@@ -161,7 +161,6 @@
         font-family: "JetBrainsMono Nerd Font", sans-serif;
         font-size: 12px;
         font-weight: 600;
-
       }
 
       window#waybar {
@@ -174,7 +173,7 @@
         margin: 10px 10px 0 10px;
         padding: 4px 10px;
         border-radius: 12px;
-        border: 1.5px solid #e4e4e7;
+        border: none;
         background-color: rgba(10, 10, 12, 0.88);
         color: #f4f4f5;
         transition: all 0.3s ease;
@@ -182,7 +181,7 @@
 
       tooltip {
         background-color: rgba(10, 10, 12, 0.94);
-        border: 1.5px solid #38bdf8;
+        border: none;
         border-radius: 12px;
       }
 
